@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shortflow-v36';
+const CACHE_NAME = 'shortflow-v37';
 const assets = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
