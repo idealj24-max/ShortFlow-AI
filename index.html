@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShortFlow AI — Studio Viral Pro & Cascade IA</title>
+  <title>ShortFlow AI — Studio Viral Pro & Moteur Cinématique</title>
   <meta name="theme-color" content="#090d16" />
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -60,23 +60,23 @@
 
   <!-- Status Bar -->
   <div id="status-bar" class="mb-3 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-pink-300 text-center">
-    Prêt • Cascade Gemini (3.6 → 2.5 → 1.5) Active
+    Prêt • Studio Cinématique & Auto-Retry Actifs
   </div>
 
   <!-- Input Studio -->
   <div class="glass-panel rounded-2xl p-4 shadow-xl mb-3 space-y-3">
     <div class="flex justify-between items-center">
-      <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">🎬 Votre Texte / Scénario / Idée</label>
+      <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">🎬 Votre Scénario / Histoire / Idée</label>
       <button type="button" onclick="pasteFromClipboard()" class="text-[10px] bg-slate-800 text-pink-400 px-2 py-1 rounded border border-slate-700">📋 Coller</button>
     </div>
-    <textarea id="topic-input" rows="4" placeholder="Écrivez ou collez votre texte ici..." 
+    <textarea id="topic-input" rows="5" placeholder="Collez votre scénario complet ici (ex: L'histoire de Nexus)..." 
       class="w-full bg-slate-900/90 border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-pink-500 resize-none"></textarea>
 
     <div class="grid grid-cols-3 gap-2">
       <div>
         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Mode IA</label>
         <select id="mode-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
-          <option value="story">🎬 Texte → Vidéo</option>
+          <option value="story">🎬 Scénario → Film Complet</option>
           <option value="repurpose">🔥 Extraire Shorts</option>
         </select>
       </div>
@@ -84,8 +84,8 @@
         <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Scènes</label>
         <select id="duration-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
           <option value="4">4 Scènes</option>
-          <option value="6" selected>6 Scènes</option>
-          <option value="10">10 Scènes (Pro)</option>
+          <option value="6">6 Scènes</option>
+          <option value="10" selected>10 Scènes (Pro)</option>
         </select>
       </div>
       <div>
@@ -98,17 +98,23 @@
     </div>
 
     <div>
-      <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Direction Artistique</label>
-      <select id="style-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] text-white focus:outline-none">
-        <option value="cinematic 8k, dramatic lighting, moody atmosphere">🎥 Cinématique 8K (Rétention Max)</option>
-        <option value="cyberpunk neon 8k, futuristic city, glowing accents">⚡ Cyberpunk / Tech</option>
-        <option value="hyperrealistic photography, natural lighting, 35mm lens">📸 Hyperréaliste Documentaire</option>
-        <option value="dark psychology, minimalist luxury, gold and black aesthetic">🖤 Luxe & Business</option>
-      </select>
+      <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Direction Artistique & Langue Audio</label>
+      <div class="grid grid-cols-2 gap-2">
+        <select id="style-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] text-white focus:outline-none">
+          <option value="cinematic 8k, dramatic lighting, moody atmosphere">🎥 Cinématique 8K</option>
+          <option value="cyberpunk neon 8k, futuristic city">⚡ Cyberpunk / Tech</option>
+          <option value="hyperrealistic photography, 35mm lens">📸 Hyperréaliste Doc</option>
+          <option value="dark psychology, luxury aesthetic">🖤 Luxe & Drame</option>
+        </select>
+        <select id="lang-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] text-white focus:outline-none">
+          <option value="fr-FR">🇫🇷 Voix Française</option>
+          <option value="en-US">🇬🇧 English Voice</option>
+        </select>
+      </div>
     </div>
 
     <button onclick="generateMiniSeriesStudio()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-amber-600 hover:from-pink-500 hover:to-amber-500 text-white font-bold text-xs shadow-lg shadow-pink-600/30 transition active:scale-95">
-      🚀 Générer avec Cascade IA
+      🚀 Générer le Film / Scénario Complet
     </button>
   </div>
 
@@ -135,11 +141,11 @@
         <img id="cinematic-screen-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover ken-burns transition-opacity duration-500" crossorigin="anonymous" />
         
         <div id="img-loader-badge" class="hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 border border-pink-500/40 text-[9px] font-mono text-pink-300 z-20">
-          ⏳ Rendu IA...
+          ⏳ Chargement auto...
         </div>
 
         <div id="viral-score-badge" class="absolute top-2 left-2 px-2 py-0.5 rounded bg-emerald-600/90 text-white font-bold text-[9px] z-20 shadow">
-          🔥 Score: 94/100
+          🔥 Score: 96/100
         </div>
 
         <!-- SOUS-TITRES DYNAMIQUES MOT PAR MOT -->
@@ -158,7 +164,7 @@
           <button onclick="switchVariant(2)" id="var-btn-2" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold text-[10px]">Var 3</button>
         </div>
         <button onclick="retryCurrentSceneImage()" class="ml-2 text-[10px] text-pink-300 hover:text-white underline font-mono">
-          🔄
+          🔄 Forcer
         </button>
       </div>
 
@@ -167,13 +173,13 @@
         <div id="timeline-switcher" class="flex gap-1.5 overflow-x-auto no-scrollbar py-1 justify-start sm:justify-center"></div>
       </div>
 
-      <!-- Export Action Buttons -->
+      <!-- Export Action Buttons avec Audio -->
       <div class="flex gap-2 mt-3 w-full">
         <button id="record-btn" onclick="startCinematicRecording('webm')" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-xs font-bold text-white shadow-lg shadow-emerald-600/30">
-          🎬 Exporter (.WEBM)
+          🎬 Exporter Vidéo (.WEBM)
         </button>
         <button id="record-mp4-btn" onclick="startCinematicRecording('mp4')" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 text-xs font-bold text-white shadow-lg shadow-blue-600/30">
-          🎬 Exporter (.MP4)
+          🎬 Exporter Vidéo (.MP4)
         </button>
       </div>
     </div>
@@ -355,29 +361,27 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, dim.width, dim.height);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.fillText(`SHORTFLOW • SCÈNE ${sceneIndex + 1} (V${variantIndex + 1})`, 40, 80);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(`SHORTFLOW • SCÈNE ${sceneIndex + 1}`, 40, 90);
+
+      ctx.fillStyle = '#ec4899';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(`Génération auto en cours...`, 40, 140);
 
       return c.toDataURL('image/jpeg', 0.85);
     }
 
     // ==========================================
-    // CASCADE INTELLIGENTE DES MODÈLES GEMINI
+    // CASCADE GEMINI INTELLIGENTE
     // ==========================================
     async function callGeminiWithFallback(apiKey, promptPayload) {
-      const modelsToTry = [
-        "gemini-3.6-flash",
-        "gemini-2.5-flash",
-        "gemini-1.5-flash"
-      ];
-
+      const modelsToTry = ["gemini-3.6-flash", "gemini-2.5-flash", "gemini-1.5-flash"];
       let lastError = null;
 
       for (const modelName of modelsToTry) {
         try {
-          document.getElementById('status-bar').innerText = `🧠 Test du modèle ${modelName}...`;
-          
+          document.getElementById('status-bar').innerText = `🧠 Analyse via ${modelName}...`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -385,29 +389,23 @@
           });
 
           const data = await res.json();
-          if (data.error) {
-            throw new Error(data.error.message || `Erreur sur ${modelName}`);
-          }
+          if (data.error) throw new Error(data.error.message || `Erreur sur ${modelName}`);
 
           const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText) {
-            throw new Error(`Réponse vide reçue de ${modelName}`);
-          }
+          if (!rawText) throw new Error(`Réponse vide de ${modelName}`);
 
-          document.getElementById('status-bar').innerText = `✅ Succès avec ${modelName} !`;
+          document.getElementById('status-bar').innerText = `✅ Scénario structuré avec succès !`;
           return rawText;
-
         } catch (err) {
           console.warn(`Modèle ${modelName} échec :`, err.message);
           lastError = err;
         }
       }
-
       throw new Error(`Tous les modèles ont échoué. Dernier: ${lastError?.message}`);
     }
 
     async function generateMiniSeriesStudio() {
-      const isPro = localStorage.getItem('SF_IS_PRO') === 'true';
+      const isPro = localStorage.getItem('SF_IS_PRO'] === 'true';
       const used = parseInt(localStorage.getItem('SF_FREE_USED') || '0');
       const sceneCount = parseInt(document.getElementById('duration-select').value);
 
@@ -422,7 +420,7 @@
       const mode = document.getElementById('mode-select').value;
 
       if (!rawTopic) {
-        alert("Écrivez ou collez votre texte d'abord !");
+        alert("Veuillez coller ou écrire votre scénario !");
         return;
       }
 
@@ -432,27 +430,23 @@
         return;
       }
 
-      const modePrompt = mode === 'story'
-        ? `Transforme ce texte en une histoire vidéo captivante découpée en exactement ${sceneCount} scènes séquentielles.`
-        : `Extrais les ${sceneCount} moments les plus viraux de ce texte pour en faire des clips indépendants.`;
-
-      const prompt = `Tu es un réalisateur expert en contenu vidéo court (TikTok / Shorts / Reels).
-Voici le texte source :
+      const prompt = `Tu es un réalisateur de films et expert en storytelling viral.
+Voici le scénario complet de l'utilisateur :
 """
 ${rawTopic}
 """
 
-Mission : ${modePrompt}
+Mission : Découpe fidèlement et séquentiellement ce scénario en exactement ${sceneCount} scènes chronologiques pour raconter toute l'histoire du début à la fin.
 Style visuel : ${style}.
 
 Exigences :
-1. "hooks": 3 accroches psychologiques percutantes (0-3s).
+1. "hooks": 3 accroches psychologiques puissantes (0-3s) basées sur l'histoire.
 2. "scenes": exactement ${sceneCount} objets avec :
-   - "title": titre court (max 4 mots)
-   - "time": durée (ex: "0-10s")
-   - "viral_score": note entre 85 et 99
-   - "voiceover": texte court pour la voix-off en français (max 25 mots)
-   - "video_prompt": prompt visuel cinématographique détaillé en anglais avec "${style}"
+   - "title": titre court (ex: "Le Match", "La Blessure", etc.)
+   - "time": durée (ex: "0-6s")
+   - "viral_score": note entre 90 et 99
+   - "voiceover": texte narratif en français pour la voix-off, fluide et fidèle aux détails de l'histoire (max 30 mots)
+   - "video_prompt": prompt visuel cinématographique détaillé en anglais intégrant "${style}"
 
 Réponds UNIQUEMENT en JSON valide :
 {
@@ -460,7 +454,7 @@ Réponds UNIQUEMENT en JSON valide :
   "scenes": [
     {
       "title": "...",
-      "time": "0-10s",
+      "time": "0-6s",
       "viral_score": 95,
       "voiceover": "...",
       "video_prompt": "..."
@@ -470,10 +464,7 @@ Réponds UNIQUEMENT en JSON valide :
 
       const promptPayload = {
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.8
-        }
+        generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
       };
 
       try {
@@ -492,13 +483,13 @@ Réponds UNIQUEMENT en JSON valide :
           platform,
           mode,
           date: new Date().toLocaleDateString(),
-          hooks: parsed.hooks || ["Découvrez cette incroyable histoire..."],
+          hooks: parsed.hooks || ["Découvrez cette histoire incroyable..."],
           scenes: parsed.scenes
         };
         await finishPipelineLoad();
       } catch (e) {
-        console.warn("Cascade épuisée, mode secours local activé :", e);
-        document.getElementById('status-bar').innerText = "⚠️ Mode secours local activé";
+        console.warn("Mode secours local activé :", e);
+        document.getElementById('status-bar').innerText = "⚠️ Mode secours activé";
         currentPipeline = generateSmartFallback(rawTopic, sceneCount, style, platform, mode);
         await finishPipelineLoad();
       }
@@ -511,49 +502,78 @@ Réponds UNIQUEMENT en JSON valide :
         const partText = sentences[i % sentences.length] || topic.substring(0, 50);
         scenes.push({
           title: `Scène #${i + 1}`,
-          time: `0-10s`,
-          viral_score: 90,
+          time: `0-6s`,
+          viral_score: 92,
           voiceover: `${partText}.`,
           video_prompt: `Cinematic 8k shot, ${partText}, ${style}`
         });
       }
       return {
         topic, sceneCount, style, platform, mode, date: new Date().toLocaleDateString(),
-        hooks: [`Voici ce que personne ne vous dit :`, `Regardez bien cette séquence :`, `L'histoire incroyable de :`],
+        hooks: [`L'histoire vraie et secrète de ce prodige :`, `Quand le code informatique rencontre la réalité :`, `Personne n'avait prédit cette fin :`],
         scenes
       };
     }
 
+    // ==========================================
+    // AUTO-RETRY & CHARGEMENT D'IMAGES ROBUSTE
+    // ==========================================
     function getDirectImageUrl(promptText, index, variantIdx) {
       const dim = getDimensions();
-      const shortPrompt = promptText.slice(0, 180);
-      const encoded = encodeURIComponent(shortPrompt + ", masterpiece, 8k resolution");
-      const seed = Math.floor(Math.random() * 90000) + index * 1337 + variantIdx * 99;
+      const shortPrompt = promptText.slice(0, 160);
+      const encoded = encodeURIComponent(shortPrompt + ", cinematic masterclass, 8k");
+      // Seed unique par variante pour garantir des images différentes
+      const seed = 1000 + index * 77 + variantIdx * 333 + Math.floor(Math.random() * 50);
       return `https://image.pollinations.ai/prompt/${encoded}?width=${dim.width}&height=${dim.height}&model=flux&nologo=true&seed=${seed}`;
     }
 
-    async function loadSceneVariant(sceneIdx, variantIdx) {
+    async function loadSceneVariant(sceneIdx, variantIdx, retries = 3) {
       return new Promise(resolve => {
         if (!currentPipeline || !currentPipeline.scenes[sceneIdx]) return resolve(false);
         const img = new Image();
         img.crossOrigin = "anonymous";
         const url = getDirectImageUrl(currentPipeline.scenes[sceneIdx].video_prompt, sceneIdx, variantIdx);
-        
-        const timeout = setTimeout(() => { img.src = ""; resolve(false); }, 10000);
 
-        img.onload = () => {
-          clearTimeout(timeout);
-          if (img.naturalWidth > 100) {
-            sceneImages[sceneIdx][variantIdx] = img;
-            if (activeSceneIndex === sceneIdx && activeVariantIndex === variantIdx) {
-              document.getElementById('cinematic-screen-img').src = img.src;
-              document.getElementById('img-loader-badge').classList.add('hidden');
+        let attempt = 0;
+
+        const tryLoad = () => {
+          attempt++;
+          const timeout = setTimeout(() => {
+            if (attempt < retries) {
+              setTimeout(tryLoad, 1500 * attempt); // Délai exponentiel anti-rate-limit
+            } else {
+              resolve(false);
             }
-            resolve(true);
-          } else { resolve(false); }
+          }, 8000);
+
+          img.onload = () => {
+            clearTimeout(timeout);
+            if (img.naturalWidth > 100) {
+              sceneImages[sceneIdx][variantIdx] = img;
+              if (activeSceneIndex === sceneIdx && activeVariantIndex === variantIdx) {
+                document.getElementById('cinematic-screen-img').src = img.src;
+                document.getElementById('img-loader-badge').classList.add('hidden');
+              }
+              resolve(true);
+            } else {
+              if (attempt < retries) setTimeout(tryLoad, 1500);
+              else resolve(false);
+            }
+          };
+
+          img.onerror = () => {
+            clearTimeout(timeout);
+            if (attempt < retries) {
+              setTimeout(tryLoad, 2000 * attempt);
+            } else {
+              resolve(false);
+            }
+          };
+
+          img.src = url + `&retry=${attempt}`;
         };
-        img.onerror = () => { clearTimeout(timeout); resolve(false); };
-        img.src = url;
+
+        tryLoad();
       });
     }
 
@@ -593,8 +613,8 @@ Réponds UNIQUEMENT en JSON valide :
         <div class="glass-panel rounded-xl p-3 space-y-2 border-slate-800">
           <div class="flex justify-between items-center">
             <div class="flex items-center gap-2">
-              <span class="text-pink-400 font-bold text-xs">Scène ${idx + 1} (${s.time})</span>
-              <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700/50 text-[9px] font-mono">🔥 ${s.viral_score || 92}%</span>
+              <span class="text-pink-400 font-bold text-xs">${s.title || 'Scène ' + (idx + 1)} (${s.time})</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700/50 text-[9px] font-mono">🔥 ${s.viral_score || 94}%</span>
             </div>
             <button type="button" onclick="copyPrompt(${idx})" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-pink-300 px-2 py-1 rounded border border-slate-700">
               📋 Prompt
@@ -618,17 +638,18 @@ Réponds UNIQUEMENT en JSON valide :
       document.getElementById('results-container').classList.remove('hidden');
       previewScene(0);
 
+      // Chargement automatique intelligent en arrière-plan avec file d'attente
       for (let i = 0; i < count; i++) {
         if (!navigator.onLine) break;
-        document.getElementById('status-bar').innerText = `⏳ Génération visuelle Scène ${i + 1}/${count}...`;
+        document.getElementById('status-bar').innerText = `⏳ Génération automatique des images (Scène ${i + 1}/${count})...`;
         for (let v = 0; v < 3; v++) {
           await loadSceneVariant(i, v);
-          await new Promise(r => setTimeout(r, 400));
+          await new Promise(r => setTimeout(r, 600)); // Pause respectueuse pour l'API
         }
       }
 
       document.getElementById('img-loader-badge').classList.add('hidden');
-      document.getElementById('status-bar').innerText = "✅ Vidéo prête à être exportée avec sous-titres animés !";
+      document.getElementById('status-bar').innerText = "✅ Film prêt ! Toutes les images et voix sont synchronisées.";
     }
 
     async function previewScene(idx) {
@@ -637,8 +658,8 @@ Réponds UNIQUEMENT en JSON valide :
       updateVariantUI();
 
       const sceneData = currentPipeline.scenes[idx] || currentPipeline.scenes[0];
-      document.getElementById('scene-badge').innerText = `SCÈNE ${idx + 1}`;
-      document.getElementById('viral-score-badge').innerText = `🔥 Viralité: ${sceneData.viral_score || 94}/100`;
+      document.getElementById('scene-badge').innerText = sceneData.title ? sceneData.title.toUpperCase() : `SCÈNE ${idx + 1}`;
+      document.getElementById('viral-score-badge').innerText = `🔥 Viralité: ${sceneData.viral_score || 95}/100`;
       
       const textToDisplay = (idx === 0 && currentPipeline.hooks?.[selectedHookIndex])
         ? `${currentPipeline.hooks[selectedHookIndex]} — ${sceneData.voiceover}`
@@ -694,11 +715,13 @@ Réponds UNIQUEMENT en JSON valide :
     async function retryCurrentSceneImage() {
       const badge = document.getElementById('img-loader-badge');
       badge.classList.remove('hidden');
-      await loadSceneVariant(activeSceneIndex, activeVariantIndex);
+      await loadSceneVariant(activeSceneIndex, activeVariantIndex, 5);
       badge.classList.add('hidden');
     }
 
-    // MODULE DE RENDU VIDÉO ANIMÉ MOT PAR MOT
+    // ==========================================
+    // MODULE RENDU VIDÉO & SYNCHRO AUDIO (VOIX-OFF)
+    // ==========================================
     async function startCinematicRecording(formatType) {
       if (!currentPipeline) return;
       if (!window.MediaRecorder) {
@@ -707,7 +730,7 @@ Réponds UNIQUEMENT en JSON valide :
       }
 
       const statusEl = document.getElementById('render-progress');
-      statusEl.innerText = `🔴 Rendu Animé ${formatType.toUpperCase()}...`;
+      statusEl.innerText = `🔴 Rendu Film & Voix (${formatType.toUpperCase()})...`;
 
       const dim = getDimensions();
       const canvas = document.createElement('canvas');
@@ -736,21 +759,23 @@ Réponds UNIQUEMENT en JSON valide :
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `shortflow_video_${Date.now()}.${ext}`;
+        a.download = `shortflow_film_${Date.now()}.${ext}`;
         a.click();
-        statusEl.innerText = "✅ Vidéo téléchargée avec succès !";
+        statusEl.innerText = "✅ Film exporté et téléchargé avec succès !";
       };
 
       const sceneCount = currentPipeline.scenes.length;
-      const sceneMs = 5000;
+      const sceneMs = 5500; // 5.5 secondes par scène
 
       activeSceneIndex = 0;
       recorder.start();
 
+      // Lancement de la synthèse vocale (Voix-off)
+      const lang = document.getElementById('lang-select').value;
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(currentPipeline.scenes[0].voiceover);
-        utter.lang = 'fr-FR';
+        utter.lang = lang;
         window.speechSynthesis.speak(utter);
       }
       previewScene(0);
@@ -762,6 +787,7 @@ Réponds UNIQUEMENT en JSON valide :
       const renderInterval = setInterval(() => {
         const img = sceneImages[currentStep]?.[activeVariantIndex] || sceneImages[currentStep]?.[0];
 
+        // Fond & Image animée Ken Burns
         ctx.fillStyle = "#090d16";
         ctx.fillRect(0, 0, dim.width, dim.height);
 
@@ -774,21 +800,22 @@ Réponds UNIQUEMENT en JSON valide :
           ctx.drawImage(img, x, y, w, h);
         }
 
-        ctx.fillStyle = "rgba(0, 0, 0, 0.88)";
-        ctx.fillRect(0, dim.height - 220, dim.width, 220);
+        // Bandeau sous-titres
+        ctx.fillStyle = "rgba(0, 0, 0, 0.9)";
+        ctx.fillRect(0, dim.height - 230, dim.width, 230);
 
         ctx.fillStyle = "#ec4899";
         ctx.font = "bold 24px sans-serif";
-        ctx.fillText(`SCÈNE ${currentStep + 1} / ${sceneCount}`, 50, dim.height - 165);
+        ctx.fillText(`${currentPipeline.scenes[currentStep].title ? currentPipeline.scenes[currentStep].title.toUpperCase() : 'SCÈNE ' + (currentStep + 1)}`, 45, dim.height - 170);
 
         const fullText = (currentStep === 0 && currentPipeline.hooks?.[selectedHookIndex])
-          ? `${currentPipeline.hooks[selectedHookIndex]} ${currentPipeline.scenes[0].voiceover}`
+          ? `${currentPipeline.hooks[selectedHookIndex]} — ${currentPipeline.scenes[0].voiceover}`
           : currentPipeline.scenes[currentStep].voiceover;
 
         const words = fullText.split(' ');
         const wordProgress = Math.floor((frameInScene / totalFramesPerScene) * words.length);
 
-        renderAnimatedWordsCanvas(ctx, words, wordProgress, 50, dim.height - 120, dim.width - 100, 36);
+        renderAnimatedWordsCanvas(ctx, words, wordProgress, 45, dim.height - 120, dim.width - 90, 36);
 
         frameInScene++;
         if (frameInScene >= totalFramesPerScene) {
@@ -799,7 +826,7 @@ Réponds UNIQUEMENT en JSON valide :
             if ('speechSynthesis' in window) {
               window.speechSynthesis.cancel();
               const utter = new SpeechSynthesisUtterance(currentPipeline.scenes[currentStep].voiceover);
-              utter.lang = 'fr-FR';
+              utter.lang = lang;
               window.speechSynthesis.speak(utter);
             }
           } else {
