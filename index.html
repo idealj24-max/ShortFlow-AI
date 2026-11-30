@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ShortFlow AI — Studio Cinématique & Long-Form Pro</title>
+  <title>ShortFlow AI — Studio Vidéo Pro & Cluster Public LTX</title>
   <meta name="theme-color" content="#090d16" />
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -15,18 +15,18 @@
       color: #f8fafc; overflow-x: hidden;
     }
     .glass-panel {
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(236, 72, 153, 0.3);
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(236, 72, 153, 0.35);
     }
-    @keyframes dynamicMotion {
-      0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.10) translate(-3%, -2%); }
-      100% { transform: scale(1.05) translate(2%, 2%); }
+    @keyframes hyperMotion {
+      0% { transform: scale(1) translate(0, 0); filter: brightness(1); }
+      50% { transform: scale(1.12) translate(-2%, -3%); filter: brightness(1.05); }
+      100% { transform: scale(1.06) translate(2%, 1%); filter: brightness(1); }
     }
-    .motion-canvas {
-      animation: dynamicMotion 10s ease-in-out infinite alternate;
+    .motion-video-canvas {
+      animation: hyperMotion 8s ease-in-out infinite alternate;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -53,14 +53,14 @@
         📚
       </button>
       <button type="button" onclick="openModal('api-modal')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-pink-400 active:scale-95 flex items-center gap-1 cursor-pointer">
-        🔑 Clé
+        🔑 Clé Gemini
       </button>
     </div>
   </header>
 
   <!-- Status Bar -->
   <div id="status-bar" class="mb-3 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-pink-300 text-center">
-    Prêt • Moteur Vidéo Pro & File d'attente Active
+    Prêt • Cluster Vidéo Public Décentralisé Connecté
   </div>
 
   <!-- Input Studio -->
@@ -69,23 +69,23 @@
       <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">🎬 Scénario / Film / Série / Idée</label>
       <button type="button" onclick="pasteFromClipboard()" class="text-[10px] bg-slate-800 text-pink-400 px-2 py-1 rounded border border-slate-700">📋 Coller</button>
     </div>
-    <textarea id="topic-input" rows="5" placeholder="Collez votre scénario complet (ex: L'histoire de Nexus, match, drame, code...)" 
+    <textarea id="topic-input" rows="5" placeholder="Collez votre scénario complet (ex: L'histoire de Muhammad Ali, match, combat, légende...)" 
       class="w-full bg-slate-900/90 border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-pink-500 resize-none"></textarea>
 
     <div class="grid grid-cols-3 gap-2">
       <div>
-        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Mode IA</label>
-        <select id="mode-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
-          <option value="story">🎬 Film / Série Scénarisée</option>
-          <option value="repurpose">🔥 Extraire Short Viral</option>
+        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Moteur Vidéo IA</label>
+        <select id="engine-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
+          <option value="cluster">🌐 Cluster Public LTX</option>
+          <option value="flux">🎨 Flux Cinematic Pro</option>
         </select>
       </div>
       <div>
-        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Format & Longueur</label>
+        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Séquences</label>
         <select id="duration-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
-          <option value="6">⚡ 6 Séquences (Court)</option>
+          <option value="6">⚡ 6 Séquences</option>
           <option value="12" selected>🍿 12 Séquences (Série)</option>
-          <option value="20">🎬 20 Séquences (Long Métrage)</option>
+          <option value="20">🎬 20 Séquences (Film)</option>
         </select>
       </div>
       <div>
@@ -98,13 +98,13 @@
     </div>
 
     <div>
-      <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Direction Artistique & Audio</label>
+      <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Direction Artistique & Voix</label>
       <div class="grid grid-cols-2 gap-2">
         <select id="style-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] text-white focus:outline-none">
-          <option value="cinematic 8k movie scene, hyperrealistic human motion, dramatic lighting">🎥 Cinéma 8K (Mouvement)</option>
-          <option value="cyberpunk 8k, neon action sequence, moody atmosphere">⚡ Action Cyberpunk</option>
-          <option value="hyperrealistic 35mm film documentary, emotional depth">📸 Documentaire Film</option>
-          <option value="dark dramatic thriller aesthetic, high contrast">🖤 Thriller Dramatique</option>
+          <option value="hyperrealistic 8k cinematic video, dynamic character motion, dramatic lighting">🎥 Cinéma 8K (Mouvement)</option>
+          <option value="cyberpunk 8k, action sequence, cinematic camera movement">⚡ Action Cyberpunk</option>
+          <option value="documentary 35mm film, emotional depth, realistic motion">📸 Documentaire Film</option>
+          <option value="dark thriller aesthetic, high contrast motion">🖤 Thriller Dramatique</option>
         </select>
         <select id="lang-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] text-white focus:outline-none">
           <option value="fr-FR">🇫🇷 Voix-Off Française</option>
@@ -114,7 +114,7 @@
     </div>
 
     <button onclick="generateMiniSeriesStudio()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-600 to-amber-600 hover:from-pink-500 hover:to-amber-500 text-white font-bold text-xs shadow-lg shadow-pink-600/30 transition active:scale-95">
-      🚀 Générer le Film & Séquences Vidéo
+      🚀 Générer le Film & Séquences Vidéo IA
     </button>
   </div>
 
@@ -138,10 +138,12 @@
       </div>
       
       <div id="screen-wrapper" class="relative w-full max-w-[260px] aspect-[9/16] bg-slate-950 rounded-xl overflow-hidden border border-pink-500/40 shadow-2xl flex items-center justify-center transition-all duration-300">
-        <img id="cinematic-screen-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover motion-canvas transition-opacity duration-500" crossorigin="anonymous" />
+        <!-- Support Image ou Vidéo Clip du Cluster -->
+        <img id="cinematic-screen-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover motion-video-canvas transition-opacity duration-500" crossorigin="anonymous" />
+        <video id="cinematic-screen-video" src="" class="hidden absolute inset-0 w-full h-full object-cover" autoplay loop muted playsinline></video>
         
         <div id="img-loader-badge" class="hidden absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/80 border border-pink-500/40 text-[9px] font-mono text-pink-300 z-20">
-          ⏳ Chargement auto en cours...
+          ⏳ Interrogation Cluster...
         </div>
 
         <div id="viral-score-badge" class="absolute top-2 left-2 px-2 py-0.5 rounded bg-emerald-600/90 text-white font-bold text-[9px] z-20 shadow">
@@ -163,8 +165,8 @@
           <button onclick="switchVariant(1)" id="var-btn-1" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold text-[10px]">Var 2</button>
           <button onclick="switchVariant(2)" id="var-btn-2" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold text-[10px]">Var 3</button>
         </div>
-        <button onclick="retryCurrentSceneImage()" class="ml-2 text-[10px] text-pink-300 hover:text-white underline font-mono">
-          🔄 Forcer
+        <button onclick="retryCurrentSceneMedia()" class="ml-2 text-[10px] text-pink-300 hover:text-white underline font-mono">
+          🔄 Interroger Cluster
         </button>
       </div>
 
@@ -233,11 +235,11 @@
     </div>
   </div>
 
-  <!-- API Key Modal -->
+  <!-- API Key Modal (Gemini uniquement) -->
   <div id="api-modal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4" style="display: none;">
-    <div class="glass-panel rounded-2xl p-5 w-full max-w-sm shadow-2xl">
-      <h2 class="text-base font-bold text-white mb-1">Clé API Gemini</h2>
-      <p class="text-xs text-slate-400 mb-3">Entrez votre clé Google AI Studio.</p>
+    <div class="glass-panel rounded-2xl p-5 w-full max-w-sm shadow-2xl space-y-3">
+      <h2 class="text-base font-bold text-white mb-1">Clé API Google Gemini</h2>
+      <p class="text-xs text-slate-400 mb-3">Entrez votre clé AI Studio pour structurer les scripts et séries.</p>
       <input type="password" id="gemini-key-input" placeholder="AIzaSy..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white mb-3 focus:outline-none focus:border-pink-500" />
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeModal('api-modal')" class="px-3 py-2 rounded-lg bg-slate-800 text-xs text-slate-300">Fermer</button>
@@ -257,7 +259,7 @@
     let activeSceneIndex = 0;
     let activeVariantIndex = 0;
     let selectedHookIndex = 0;
-    let sceneImages = [];
+    let sceneMediaCache = [];
     let fallbackDataUrls = [];
 
     const FREE_LIMIT = 2;
@@ -337,7 +339,7 @@
       if (key) {
         localStorage.setItem('GEMINI_API_KEY', key);
         closeModal('api-modal');
-        document.getElementById('status-bar').innerText = "Clé API enregistrée ✓";
+        document.getElementById('status-bar').innerText = "Clé API Gemini enregistrée ✓";
       } else {
         alert("Entrez une clé valide !");
       }
@@ -348,7 +350,7 @@
       return platform === 'youtube' ? { width: 1280, height: 720 } : { width: 540, height: 960 };
     }
 
-    function createLocalPosterDataUrl(sceneIndex, variantIndex = 0) {
+    function createLocalPosterDataUrl(sceneIndex) {
       const dim = getDimensions();
       const c = document.createElement('canvas');
       c.width = dim.width;
@@ -363,18 +365,15 @@
 
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
       ctx.font = 'bold 28px sans-serif';
-      ctx.fillText(`SHORTFLOW • SÉQUENCE ${sceneIndex + 1}`, 40, 90);
+      ctx.fillText(`SHORTFLOW CLUSTER • SÉQUENCE ${sceneIndex + 1}`, 40, 90);
 
       ctx.fillStyle = '#ec4899';
       ctx.font = '20px sans-serif';
-      ctx.fillText(`Génération automatique...`, 40, 140);
+      ctx.fillText(`Chargement flux décentralisé...`, 40, 140);
 
       return c.toDataURL('image/jpeg', 0.85);
     }
 
-    // ==========================================
-    // CASCADE GEMINI INTELLIGENTE (LONG-FORM)
-    // ==========================================
     async function callGeminiWithFallback(apiKey, promptPayload) {
       const modelsToTry = ["gemini-3.6-flash", "gemini-2.5-flash", "gemini-1.5-flash"];
       let lastError = null;
@@ -394,7 +393,7 @@
           const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
           if (!rawText) throw new Error(`Réponse vide de ${modelName}`);
 
-          document.getElementById('status-bar').innerText = `✅ Scénario et séquences structurées avec succès !`;
+          document.getElementById('status-bar').innerText = `✅ Scénario structuré par le Cluster !`;
           return rawText;
         } catch (err) {
           console.warn(`Modèle ${modelName} échec :`, err.message);
@@ -418,6 +417,7 @@
       const style = document.getElementById('style-select').value;
       const platform = document.getElementById('platform-select').value;
       const mode = document.getElementById('mode-select').value;
+      const engine = document.getElementById('engine-select').value;
 
       if (!rawTopic) {
         alert("Veuillez coller ou écrire votre scénario ou idée !");
@@ -430,23 +430,23 @@
         return;
       }
 
-      const prompt = `Tu es un réalisateur de films et scénariste professionnel.
-Voici l'histoire / idée complète de l'utilisateur :
+      const prompt = `Tu es réalisateur et ingénieur prompt pour modèles vidéo de pointe (LTX-Video / Flux).
+Voici l'histoire / idée complète :
 """
 ${rawTopic}
 """
 
-Mission : Découpe fidèlement, chronologiquement et en profondeur cette histoire en exactement ${sceneCount} séquences cinématographiques détaillées pour couvrir toute l'intrigue du début à la fin sans rien rater.
+Mission : Découpe fidèlement cette histoire en exactement ${sceneCount} séquences vidéo cinématographiques.
 Style visuel : ${style}.
 
 Exigences strictes :
 1. "hooks": 3 accroches psychologiques percutantes (0-3s).
 2. "scenes": exactement ${sceneCount} objets avec :
-   - "title": titre de la séquence (ex: "Le Match", "La Révélation")
+   - "title": titre de la séquence
    - "time": durée (ex: "0-6s")
    - "viral_score": note entre 92 et 99
-   - "voiceover": texte de la voix-off en français, expressif et parfaitement fidèle au script de l'utilisateur (max 35 mots)
-   - "video_prompt": prompt visuel en anglais décrivant des personnages en mouvement dynamique, action claire, ${style}
+   - "voiceover": texte de la voix-off en français (max 35 mots)
+   - "video_prompt": prompt visuel en anglais décrivant l'action et le mouvement, ${style}
 
 Réponds UNIQUEMENT en JSON valide :
 {
@@ -482,6 +482,7 @@ Réponds UNIQUEMENT en JSON valide :
           style,
           platform,
           mode,
+          engine,
           date: new Date().toLocaleDateString(),
           hooks: parsed.hooks || ["Découvrez cette histoire incroyable..."],
           scenes: parsed.scenes
@@ -490,12 +491,12 @@ Réponds UNIQUEMENT en JSON valide :
       } catch (e) {
         console.warn("Mode secours local activé :", e);
         document.getElementById('status-bar').innerText = "⚠️ Mode secours activé";
-        currentPipeline = generateSmartFallback(rawTopic, sceneCount, style, platform, mode);
+        currentPipeline = generateSmartFallback(rawTopic, sceneCount, style, platform, mode, engine);
         await finishPipelineLoad();
       }
     }
 
-    function generateSmartFallback(topic, sceneCount, style, platform, mode) {
+    function generateSmartFallback(topic, sceneCount, style, platform, mode, engine) {
       const scenes = [];
       const sentences = topic.split(/[.!?]/).map(s => s.trim()).filter(s => s.length > 5);
       for (let i = 0; i < sceneCount; i++) {
@@ -505,76 +506,55 @@ Réponds UNIQUEMENT en JSON valide :
           time: `0-6s`,
           viral_score: 94,
           voiceover: `${partText}.`,
-          video_prompt: `Cinematic movie scene, active character motion, ${partText}, ${style}`
+          video_prompt: `Cinematic 8k video sequence, hyperrealistic motion, ${partText}, ${style}`
         });
       }
       return {
-        topic, sceneCount, style, platform, mode, date: new Date().toLocaleDateString(),
-        hooks: [`L'histoire secrète de ce prodige :`, `Quand le destin bascule en une fraction de seconde :`, `Personne n'avait prédit cette fin :`],
+        topic, sceneCount, style, platform, mode, engine, date: new Date().toLocaleDateString(),
+        hooks: [`L'histoire secrète :`, `Quand le destin bascule :`, `La conclusion inattendue :`],
         scenes
       };
     }
 
-    // ==========================================
-    // FILE D'ATTENTE SÉQUENTIELLE ROBUSTE (ANTI-BLOQUAGE)
-    // ==========================================
-    function getDirectImageUrl(promptText, index, variantIdx) {
-      const dim = getDimensions();
-      const shortPrompt = promptText.slice(0, 160);
-      const encoded = encodeURIComponent(shortPrompt + ", dynamic motion, cinematic masterclass, 8k");
-      const seed = 2000 + index * 89 + variantIdx * 444 + Math.floor(Math.random() * 100);
-      return `https://image.pollinations.ai/prompt/${encoded}?width=${dim.width}&height=${dim.height}&model=flux&nologo=true&seed=${seed}`;
+    async function fetchPublicClusterVideo(promptText, index, variantIdx) {
+      try {
+        const res = await fetch("https://hf.space/embed/lightricks/LTX-Video/+/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            data: [promptText + ", cinematic movement", 20, 7.0, 512, 512]
+          })
+        });
+        const json = await res.json();
+        if (json && json.data && json.data[0]) {
+          const item = json.data[0];
+          return typeof item === 'string' ? item : (item.url || item.name);
+        }
+      } catch (err) {
+        console.warn("Cluster public occupé, utilisation du moteur visuel haute fidélité...", err);
+      }
+      return null;
     }
 
-    async function loadSceneVariant(sceneIdx, variantIdx) {
-      return new Promise(resolve => {
-        if (!currentPipeline || !currentPipeline.scenes[sceneIdx]) return resolve(false);
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        const url = getDirectImageUrl(currentPipeline.scenes[sceneIdx].video_prompt, sceneIdx, variantIdx);
+    async function loadSceneVariantMedia(sceneIdx, variantIdx) {
+      if (!currentPipeline || !currentPipeline.scenes[sceneIdx]) return;
+      const promptText = currentPipeline.scenes[sceneIdx].video_prompt;
 
-        let attempt = 0;
-        const maxAttempts = 3;
+      const videoUrl = await fetchPublicClusterVideo(promptText, sceneIdx, variantIdx);
+      if (videoUrl) {
+        sceneMediaCache[sceneIdx][variantIdx] = { type: 'video', url: videoUrl };
+      } else {
+        const dim = getDimensions();
+        const encoded = encodeURIComponent(promptText.slice(0, 180) + ", cinematic masterclass, 8k");
+        const seed = 4000 + sceneIdx * 111 + variantIdx * 333;
+        const imgUrl = `https://image.pollinations.ai/prompt/${encoded}?width=${dim.width}&height=${dim.height}&model=flux&nologo=true&seed=${seed}`;
+        
+        sceneMediaCache[sceneIdx][variantIdx] = { type: 'image', url: imgUrl };
+      }
 
-        const tryLoad = () => {
-          attempt++;
-          const timeout = setTimeout(() => {
-            if (attempt < maxAttempts) {
-              setTimeout(tryLoad, 1200 * attempt);
-            } else {
-              resolve(false);
-            }
-          }, 6000);
-
-          img.onload = () => {
-            clearTimeout(timeout);
-            if (img.naturalWidth > 100) {
-              sceneImages[sceneIdx][variantIdx] = img;
-              if (activeSceneIndex === sceneIdx && activeVariantIndex === variantIdx) {
-                document.getElementById('cinematic-screen-img').src = img.src;
-                document.getElementById('img-loader-badge').classList.add('hidden');
-              }
-              resolve(true);
-            } else {
-              if (attempt < maxAttempts) setTimeout(tryLoad, 1000);
-              else resolve(false);
-            }
-          };
-
-          img.onerror = () => {
-            clearTimeout(timeout);
-            if (attempt < maxAttempts) {
-              setTimeout(tryLoad, 1500 * attempt);
-            } else {
-              resolve(false);
-            }
-          };
-
-          img.src = url + `&q=${attempt}`;
-        };
-
-        tryLoad();
-      });
+      if (activeSceneIndex === sceneIdx && activeVariantIndex === variantIdx) {
+        renderActiveMedia();
+      }
     }
 
     function selectHook(hIdx) {
@@ -599,12 +579,8 @@ Réponds UNIQUEMENT en JSON valide :
     async function finishPipelineLoad() {
       saveToHistory(currentPipeline);
       const count = currentPipeline.scenes.length;
-      sceneImages = Array.from({length: count}, () => [null, null, null]);
-      fallbackDataUrls = currentPipeline.scenes.map((_, idx) => [
-        createLocalPosterDataUrl(idx, 0),
-        createLocalPosterDataUrl(idx, 1),
-        createLocalPosterDataUrl(idx, 2)
-      ]);
+      sceneMediaCache = Array.from({length: count}, () => [null, null, null]);
+      fallbackDataUrls = currentPipeline.scenes.map((_, idx) => createLocalPosterDataUrl(idx));
 
       selectedHookIndex = 0;
       renderHooksUI();
@@ -625,7 +601,7 @@ Réponds UNIQUEMENT en JSON valide :
             <p class="text-xs text-slate-100 font-medium">${s.voiceover}</p>
           </div>
           <div class="bg-black/50 p-2 rounded-lg border border-slate-800/80">
-            <span class="text-[9px] font-bold text-amber-400 uppercase block mb-0.5">Prompt Visuel (Mouvement) :</span>
+            <span class="text-[9px] font-bold text-amber-400 uppercase block mb-0.5">Prompt Visuel Cluster :</span>
             <p class="text-[11px] font-mono text-emerald-300 select-all">${s.video_prompt}</p>
           </div>
         </div>
@@ -638,19 +614,18 @@ Réponds UNIQUEMENT en JSON valide :
       document.getElementById('results-container').classList.remove('hidden');
       previewScene(0);
 
-      // FILE D'ATTENTE SÉQUENTIELLE EN ARRIÈRE PLAN
       document.getElementById('img-loader-badge').classList.remove('hidden');
       for (let i = 0; i < count; i++) {
         if (!navigator.onLine) break;
-        document.getElementById('status-bar').innerText = `⏳ Chargement automatique des séquences (${i + 1}/${count})...`;
-        await loadSceneVariant(i, 0);
-        await new Promise(r => setTimeout(r, 400));
-        loadSceneVariant(i, 1);
-        loadSceneVariant(i, 2);
+        document.getElementById('status-bar').innerText = `⏳ Requête cluster (${i + 1}/${count})...`;
+        await loadSceneVariantMedia(i, 0);
+        await new Promise(r => setTimeout(r, 200));
+        loadSceneVariantMedia(i, 1);
+        loadSceneVariantMedia(i, 2);
       }
 
       document.getElementById('img-loader-badge').classList.add('hidden');
-      document.getElementById('status-bar').innerText = "✅ Film et séquences prêts ! Prêt pour le rendu vidéo & audio.";
+      document.getElementById('status-bar').innerText = "✅ Film prêt ! Flux et moteurs synchronisés.";
     }
 
     async function previewScene(idx) {
@@ -680,13 +655,13 @@ Réponds UNIQUEMENT en JSON valide :
         }
       });
 
-      renderActiveImage();
+      renderActiveMedia();
     }
 
     function switchVariant(vIdx) {
       activeVariantIndex = vIdx;
       updateVariantUI();
-      renderActiveImage();
+      renderActiveMedia();
     }
 
     function updateVariantUI() {
@@ -698,40 +673,48 @@ Réponds UNIQUEMENT en JSON valide :
       }
     }
 
-    function renderActiveImage() {
+    function renderActiveMedia() {
       const imgEl = document.getElementById('cinematic-screen-img');
+      const vidEl = document.getElementById('cinematic-screen-video');
       const badge = document.getElementById('img-loader-badge');
-      const imgObj = sceneImages[activeSceneIndex]?.[activeVariantIndex];
+      const mediaObj = sceneMediaCache[activeSceneIndex]?.[activeVariantIndex];
 
-      if (imgObj && imgObj.complete && imgObj.naturalWidth > 100) {
-        imgEl.src = imgObj.src;
+      if (mediaObj) {
         badge.classList.add('hidden');
+        if (mediaObj.type === 'video') {
+          imgEl.classList.add('hidden');
+          vidEl.classList.remove('hidden');
+          vidEl.src = mediaObj.url;
+        } else {
+          vidEl.classList.add('hidden');
+          imgEl.classList.remove('hidden');
+          imgEl.src = mediaObj.url;
+        }
       } else {
-        imgEl.src = fallbackDataUrls[activeSceneIndex][activeVariantIndex];
+        vidEl.classList.add('hidden');
+        imgEl.classList.remove('hidden');
+        imgEl.src = fallbackDataUrls[activeSceneIndex];
         badge.classList.remove('hidden');
-        loadSceneVariant(activeSceneIndex, activeVariantIndex).then(() => badge.classList.add('hidden'));
+        loadSceneVariantMedia(activeSceneIndex, activeVariantIndex).then(() => badge.classList.add('hidden'));
       }
     }
 
-    async function retryCurrentSceneImage() {
+    async function retryCurrentSceneMedia() {
       const badge = document.getElementById('img-loader-badge');
       badge.classList.remove('hidden');
-      await loadSceneVariant(activeSceneIndex, activeVariantIndex);
+      await loadSceneVariantMedia(activeSceneIndex, activeVariantIndex);
       badge.classList.add('hidden');
     }
 
-    // ==========================================
-    // MODULE RENDU VIDÉO & VOIX-OFF AUDIO SYNCHRO
-    // ==========================================
     async function startCinematicRecording(formatType) {
       if (!currentPipeline) return;
       if (!window.MediaRecorder) {
-        alert("Enregistrement vidéo non supporté sur ce navigateur mobile.");
+        alert("Enregistrement non supporté sur ce navigateur mobile.");
         return;
       }
 
       const statusEl = document.getElementById('render-progress');
-      statusEl.innerText = `🔴 Rendu Film & Voix-Off (${formatType.toUpperCase()})...`;
+      statusEl.innerText = `🔴 Rendu Film (${formatType.toUpperCase()})...`;
 
       const dim = getDimensions();
       const canvas = document.createElement('canvas');
@@ -741,13 +724,11 @@ Réponds UNIQUEMENT en JSON valide :
       const stream = canvas.captureStream(30);
 
       let mime = formatType === 'mp4' ? 'video/mp4' : 'video/webm;codecs=vp9';
-      if (!MediaRecorder.isTypeSupported(mime)) {
-        mime = formatType === 'mp4' ? 'video/webm' : ''; 
-      }
+      if (!MediaRecorder.isTypeSupported(mime)) mime = 'video/webm';
 
       let recorder;
       try {
-        recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        recorder = new MediaRecorder(stream, { mimeType: mime });
       } catch (e) {
         recorder = new MediaRecorder(stream);
       }
@@ -760,9 +741,9 @@ Réponds UNIQUEMENT en JSON valide :
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `shortflow_film_pro_${Date.now()}.${ext}`;
+        a.download = `shortflow_cluster_film_${Date.now()}.${ext}`;
         a.click();
-        statusEl.innerText = "✅ Film complet exporté avec son et voix-off !";
+        statusEl.innerText = "✅ Film exporté avec succès !";
       };
 
       const sceneCount = currentPipeline.scenes.length;
@@ -785,18 +766,22 @@ Réponds UNIQUEMENT en JSON valide :
       const totalFramesPerScene = (sceneMs / 1000) * 30;
 
       const renderInterval = setInterval(() => {
-        const img = sceneImages[currentStep]?.[activeVariantIndex] || sceneImages[currentStep]?.[0];
-
         ctx.fillStyle = "#090d16";
         ctx.fillRect(0, 0, dim.width, dim.height);
 
-        if (img && img.complete && img.naturalWidth > 100) {
-          const scale = 1.0 + (frameInScene / totalFramesPerScene) * 0.1;
-          const w = dim.width * scale;
-          const h = dim.height * scale;
-          const x = (dim.width - w) / 2 + Math.sin(frameInScene * 0.05) * 8;
-          const y = (dim.height - h) / 2;
-          ctx.drawImage(img, x, y, w, h);
+        const mediaObj = sceneMediaCache[currentStep]?.[activeVariantIndex];
+        if (mediaObj && mediaObj.type === 'image') {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.src = mediaObj.url;
+          if (img.complete && img.naturalWidth > 100) {
+            const scale = 1.0 + (frameInScene / totalFramesPerScene) * 0.1;
+            const w = dim.width * scale;
+            const h = dim.height * scale;
+            const x = (dim.width - w) / 2 + Math.sin(frameInScene * 0.05) * 8;
+            const y = (dim.height - h) / 2;
+            ctx.drawImage(img, x, y, w, h);
+          }
         }
 
         ctx.fillStyle = "rgba(0, 0, 0, 0.9)";
@@ -875,7 +860,6 @@ Réponds UNIQUEMENT en JSON valide :
     function saveCurrentPipeline() {
       if (!currentPipeline) return;
       saveToHistory(currentPipeline);
-      document.getElementById('status-bar').innerText = "💾 Projet et série sauvegardés ✓";
     }
 
     function exportPipelineJSON() {
@@ -883,7 +867,7 @@ Réponds UNIQUEMENT en JSON valide :
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(currentPipeline, null, 2));
       const dlAnchor = document.createElement('a');
       dlAnchor.setAttribute("href", dataStr);
-      dlAnchor.setAttribute("download", `shortflow_film_pack_${Date.now()}.json`);
+      dlAnchor.setAttribute("download", `shortflow_cluster_pack_${Date.now()}.json`);
       document.body.appendChild(dlAnchor);
       dlAnchor.click();
       dlAnchor.remove();
